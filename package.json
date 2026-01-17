@@ -1,0 +1,23 @@
+{
+    "name": "milo-monorepo",
+    "private": true,
+    "scripts": {
+        "build": "turbo build",
+        "dev": "turbo dev",
+        "lint": "turbo lint",
+        "type-check": "turbo type-check",
+        "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    },
+    "devDependencies": {
+        "turbo": "2.7.4",
+        "prettier": "3.8.0",
+        "typescript": "5.9.3",
+        "eslint": "9.39.2",
+        "stylelint": "^16.9.0",
+        "@types/node": "25.0.9"
+    },
+    "packageManager": "pnpm@9.15.0",
+    "engines": {
+        "node": ">=20"
+    }
+}

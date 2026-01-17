@@ -1,0 +1,747 @@
+@import "tailwindcss";
+
+@theme {
+    /* Palette Principale (Socle Neutre) */
+    --color-primary: #0B1E2D;
+    --color-background: #FFFFFF;
+    --color-surface: #F4F6F8;
+    --color-text: #2C2C2C;
+
+    /* Palette Militaire Secondaire */
+    --color-army-green: #2F4F3A;
+    --color-army-khaki: #6B7B5A;
+    --color-army-steel: #3A3F45;
+
+    /* Accents Nationaux */
+    --color-accent-red: #C8102E;
+    --color-accent-yellow: #FFD100;
+
+    /* États Système */
+    --color-state-success: #2E7D32;
+    --color-state-warning: #ED6C02;
+    --color-state-error: #C62828;
+
+    /* Typography */
+    --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --heading-shadow: none;
+
+    /* Border Radius */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* LEGACY COMPATIBILITY - Mapping old 'milo-*' to new System */
+    /* Headers & Navigation -> Primary (Bleu Nuit) */
+    --color-milo-kaki-700: var(--color-primary);
+    --color-milo-kaki-600: color-mix(in srgb, var(--color-primary), white 10%);
+    /* Hover */
+
+    /* Main Actions -> Army Green or Khaki depending on usage. 
+       Let's map default buttons (kaki-500) to Army Green for strong identity */
+    --color-milo-kaki-500: var(--color-army-green);
+
+    /* Light backgrounds -> Surface */
+    --color-milo-kaki-100: var(--color-surface);
+    --color-milo-kaki-50: var(--color-background);
+
+    /* Sand colors -> Surface / Text */
+    --color-milo-sand-500: var(--color-army-steel);
+    /* Secondary text/borders */
+    --color-milo-sand-900: var(--color-text);
+
+    /* Milo Blue accents (legacy usage) */
+    --color-milo-blue-50: #eff6ff;
+    --color-milo-blue-100: #dbeafe;
+    --color-milo-blue-200: #bfdbfe;
+    --color-milo-blue-400: #60a5fa;
+    --color-milo-blue-500: #3b82f6;
+    --color-milo-blue-600: #2563eb;
+    --color-milo-blue-700: #1d4ed8;
+
+    /* Text Sizes - Custom Utilities/Components might be needed for full mapping, 
+       but we can define base sizes here if supported or use utility classes */
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    html[data-theme="light"] {
+        color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+        color-scheme: dark;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme]) {
+        color-scheme: dark;
+
+        /* Dark palette overrides */
+        --color-primary: #142434;
+        --color-background: #0c1117;
+        --color-surface: #141b22;
+        --color-text: #e4e8ed;
+
+        --color-army-green: #3c6a4f;
+        --color-army-khaki: #8aa07a;
+        --color-army-steel: #98a3ad;
+
+        --color-accent-red: #ff6b6b;
+        --color-accent-yellow: #f2d15c;
+
+        --color-state-success: #3aa76d;
+        --color-state-warning: #f2a93b;
+        --color-state-error: #ef5350;
+
+        --milo-dark-bg: #0c1117;
+        --milo-dark-surface: #141b22;
+        --milo-dark-surface-2: #1c252e;
+        --milo-dark-border: #27323b;
+        --milo-dark-text: #e4e8ed;
+        --milo-dark-muted: #a2abb5;
+        --milo-dark-subtle: #7b848f;
+        --milo-dark-title: #f0f5fb;
+        --milo-dark-title-muted: #d3dde6;
+        --milo-dark-nav: #0f1722;
+        --milo-dark-nav-soft: #16202a;
+        --heading-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+        --color-milo-blue-50: color-mix(in srgb, #3b82f6 8%, var(--milo-dark-surface));
+        --color-milo-blue-100: color-mix(in srgb, #3b82f6 14%, var(--milo-dark-surface));
+        --color-milo-blue-200: color-mix(in srgb, #3b82f6 22%, var(--milo-dark-surface));
+        --color-milo-blue-400: color-mix(in srgb, #3b82f6 45%, var(--milo-dark-surface));
+        --color-milo-blue-500: color-mix(in srgb, #3b82f6 60%, var(--milo-dark-surface));
+        --color-milo-blue-600: color-mix(in srgb, #3b82f6 72%, var(--milo-dark-surface));
+        --color-milo-blue-700: color-mix(in srgb, #3b82f6 84%, var(--milo-dark-surface));
+        /* Neutral palette overrides for Tailwind utilities */
+        --color-white: var(--milo-dark-surface);
+        --color-gray-50: var(--milo-dark-bg);
+        --color-gray-100: var(--milo-dark-surface);
+        --color-gray-200: var(--milo-dark-surface-2);
+        --color-gray-300: var(--milo-dark-border);
+        --color-gray-400: var(--milo-dark-subtle);
+        --color-gray-500: var(--milo-dark-muted);
+        --color-gray-600: var(--milo-dark-muted);
+        --color-gray-700: var(--milo-dark-text);
+        --color-gray-800: var(--milo-dark-text);
+        --color-gray-900: var(--milo-dark-text);
+        --color-stone-50: var(--milo-dark-bg);
+        --color-stone-100: var(--milo-dark-surface);
+        --color-stone-200: var(--milo-dark-surface-2);
+        --color-stone-300: var(--milo-dark-border);
+        --color-stone-400: var(--milo-dark-subtle);
+        --color-stone-500: var(--milo-dark-muted);
+        --color-stone-600: var(--milo-dark-muted);
+        --color-stone-700: var(--milo-dark-text);
+        --color-stone-800: var(--milo-dark-text);
+        --color-stone-900: var(--milo-dark-text);
+        /* Blue palette overrides */
+        --color-blue-50: color-mix(in srgb, #3b82f6 8%, var(--milo-dark-surface));
+        --color-blue-100: color-mix(in srgb, #3b82f6 14%, var(--milo-dark-surface));
+        --color-blue-200: color-mix(in srgb, #3b82f6 22%, var(--milo-dark-surface));
+        --color-blue-400: color-mix(in srgb, #3b82f6 55%, var(--milo-dark-border));
+        --color-blue-500: color-mix(in srgb, #3b82f6 55%, var(--milo-dark-border));
+        --color-blue-600: color-mix(in srgb, #3b82f6 70%, var(--milo-dark-title));
+        --color-blue-700: color-mix(in srgb, #3b82f6 70%, var(--milo-dark-title));
+        /* Indigo palette overrides */
+        --color-indigo-50: color-mix(in srgb, #6366f1 8%, var(--milo-dark-surface));
+        --color-indigo-100: color-mix(in srgb, #6366f1 14%, var(--milo-dark-surface));
+        --color-indigo-200: color-mix(in srgb, #6366f1 22%, var(--milo-dark-surface));
+        --color-indigo-400: color-mix(in srgb, #6366f1 55%, var(--milo-dark-border));
+        --color-indigo-500: color-mix(in srgb, #6366f1 55%, var(--milo-dark-border));
+        --color-indigo-600: color-mix(in srgb, #6366f1 70%, var(--milo-dark-title));
+        --color-indigo-700: color-mix(in srgb, #6366f1 70%, var(--milo-dark-title));
+        /* Purple palette overrides */
+        --color-purple-50: color-mix(in srgb, #a855f7 8%, var(--milo-dark-surface));
+        --color-purple-100: color-mix(in srgb, #a855f7 14%, var(--milo-dark-surface));
+        --color-purple-200: color-mix(in srgb, #a855f7 22%, var(--milo-dark-surface));
+        --color-purple-400: color-mix(in srgb, #a855f7 55%, var(--milo-dark-border));
+        --color-purple-500: color-mix(in srgb, #a855f7 55%, var(--milo-dark-border));
+        --color-purple-600: color-mix(in srgb, #a855f7 70%, var(--milo-dark-title));
+        --color-purple-700: color-mix(in srgb, #a855f7 70%, var(--milo-dark-title));
+        /* Pink palette overrides */
+        --color-pink-50: color-mix(in srgb, #ec4899 8%, var(--milo-dark-surface));
+        --color-pink-100: color-mix(in srgb, #ec4899 14%, var(--milo-dark-surface));
+        --color-pink-200: color-mix(in srgb, #ec4899 22%, var(--milo-dark-surface));
+        --color-pink-400: color-mix(in srgb, #ec4899 55%, var(--milo-dark-border));
+        --color-pink-500: color-mix(in srgb, #ec4899 55%, var(--milo-dark-border));
+        --color-pink-600: color-mix(in srgb, #ec4899 70%, var(--milo-dark-title));
+        --color-pink-700: color-mix(in srgb, #ec4899 70%, var(--milo-dark-title));
+    }
+
+    html:not([data-theme]) body {
+        background-color: var(--milo-dark-bg);
+        color: var(--milo-dark-text);
+    }
+
+    html:not([data-theme]) .bg-milo-kaki-700 {
+        background-color: var(--milo-dark-nav);
+    }
+
+    html:not([data-theme]) .bg-milo-kaki-600 {
+        background-color: var(--milo-dark-nav-soft);
+    }
+
+    html:not([data-theme]) .text-milo-kaki-700 {
+        color: var(--milo-dark-title);
+    }
+
+    html:not([data-theme]) .text-milo-kaki-600 {
+        color: var(--milo-dark-title-muted);
+    }
+
+    html:not([data-theme]) .accent-blue {
+        --accent-50: color-mix(in srgb, #3b82f6 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #3b82f6 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #3b82f6 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #3b82f6 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #3b82f6 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #3b82f6 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-kaki {
+        --accent-50: color-mix(in srgb, var(--color-milo-kaki-500) 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, var(--color-milo-kaki-500) 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, var(--color-milo-kaki-500) 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, var(--color-milo-kaki-500) 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, var(--color-milo-kaki-500) 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, var(--color-milo-kaki-500) 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-indigo {
+        --accent-50: color-mix(in srgb, #6366f1 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #6366f1 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #6366f1 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #6366f1 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #6366f1 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #6366f1 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-purple {
+        --accent-50: color-mix(in srgb, #a855f7 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #a855f7 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #a855f7 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #a855f7 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #a855f7 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #a855f7 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-pink {
+        --accent-50: color-mix(in srgb, #ec4899 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #ec4899 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #ec4899 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #ec4899 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #ec4899 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #ec4899 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-orange {
+        --accent-50: color-mix(in srgb, #f97316 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #f97316 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #f97316 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #f97316 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #f97316 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #f97316 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-red {
+        --accent-50: color-mix(in srgb, #ef4444 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #ef4444 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #ef4444 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #ef4444 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #ef4444 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #ef4444 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-green {
+        --accent-50: color-mix(in srgb, #22c55e 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #22c55e 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #22c55e 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #22c55e 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #22c55e 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #22c55e 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .accent-stone {
+        --accent-50: color-mix(in srgb, #78716c 8%, var(--milo-dark-surface));
+        --accent-100: color-mix(in srgb, #78716c 14%, var(--milo-dark-surface));
+        --accent-200: color-mix(in srgb, #78716c 22%, var(--milo-dark-surface));
+        --accent-500: color-mix(in srgb, #78716c 60%, var(--milo-dark-surface));
+        --accent-600: color-mix(in srgb, #78716c 72%, var(--milo-dark-surface));
+        --accent-700: color-mix(in srgb, #78716c 84%, var(--milo-dark-surface));
+    }
+
+    html:not([data-theme]) .heading-shadow {
+        text-shadow: var(--heading-shadow);
+    }
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #142434;
+    --color-background: #0c1117;
+    --color-surface: #141b22;
+    --color-text: #e4e8ed;
+
+    --color-army-green: #3c6a4f;
+    --color-army-khaki: #8aa07a;
+    --color-army-steel: #98a3ad;
+
+    --color-accent-red: #ff6b6b;
+    --color-accent-yellow: #f2d15c;
+
+    --color-state-success: #3aa76d;
+    --color-state-warning: #f2a93b;
+    --color-state-error: #ef5350;
+
+    --milo-dark-bg: #0c1117;
+    --milo-dark-surface: #141b22;
+    --milo-dark-surface-2: #1c252e;
+    --milo-dark-border: #27323b;
+    --milo-dark-text: #e4e8ed;
+    --milo-dark-muted: #a2abb5;
+    --milo-dark-subtle: #7b848f;
+    --milo-dark-title: #f0f5fb;
+    --milo-dark-title-muted: #d3dde6;
+    --milo-dark-nav: #0f1722;
+    --milo-dark-nav-soft: #16202a;
+    --heading-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+    --color-milo-blue-50: color-mix(in srgb, #3b82f6 8%, var(--milo-dark-surface));
+    --color-milo-blue-100: color-mix(in srgb, #3b82f6 14%, var(--milo-dark-surface));
+    --color-milo-blue-200: color-mix(in srgb, #3b82f6 22%, var(--milo-dark-surface));
+    --color-milo-blue-400: color-mix(in srgb, #3b82f6 45%, var(--milo-dark-surface));
+    --color-milo-blue-500: color-mix(in srgb, #3b82f6 60%, var(--milo-dark-surface));
+    --color-milo-blue-600: color-mix(in srgb, #3b82f6 72%, var(--milo-dark-surface));
+    --color-milo-blue-700: color-mix(in srgb, #3b82f6 84%, var(--milo-dark-surface));
+    /* Neutral palette overrides for Tailwind utilities */
+    --color-white: var(--milo-dark-surface);
+    --color-gray-50: var(--milo-dark-bg);
+    --color-gray-100: var(--milo-dark-surface);
+    --color-gray-200: var(--milo-dark-surface-2);
+    --color-gray-300: var(--milo-dark-border);
+    --color-gray-400: var(--milo-dark-subtle);
+    --color-gray-500: var(--milo-dark-muted);
+    --color-gray-600: var(--milo-dark-muted);
+    --color-gray-700: var(--milo-dark-text);
+    --color-gray-800: var(--milo-dark-text);
+    --color-gray-900: var(--milo-dark-text);
+    --color-stone-50: var(--milo-dark-bg);
+    --color-stone-100: var(--milo-dark-surface);
+    --color-stone-200: var(--milo-dark-surface-2);
+    --color-stone-300: var(--milo-dark-border);
+    --color-stone-400: var(--milo-dark-subtle);
+    --color-stone-500: var(--milo-dark-muted);
+    --color-stone-600: var(--milo-dark-muted);
+    --color-stone-700: var(--milo-dark-text);
+    --color-stone-800: var(--milo-dark-text);
+    --color-stone-900: var(--milo-dark-text);
+    /* Blue palette overrides */
+    --color-blue-50: color-mix(in srgb, #3b82f6 8%, var(--milo-dark-surface));
+    --color-blue-100: color-mix(in srgb, #3b82f6 14%, var(--milo-dark-surface));
+    --color-blue-200: color-mix(in srgb, #3b82f6 22%, var(--milo-dark-surface));
+    --color-blue-400: color-mix(in srgb, #3b82f6 55%, var(--milo-dark-border));
+    --color-blue-500: color-mix(in srgb, #3b82f6 55%, var(--milo-dark-border));
+    --color-blue-600: color-mix(in srgb, #3b82f6 70%, var(--milo-dark-title));
+    --color-blue-700: color-mix(in srgb, #3b82f6 70%, var(--milo-dark-title));
+    /* Indigo palette overrides */
+    --color-indigo-50: color-mix(in srgb, #6366f1 8%, var(--milo-dark-surface));
+    --color-indigo-100: color-mix(in srgb, #6366f1 14%, var(--milo-dark-surface));
+    --color-indigo-200: color-mix(in srgb, #6366f1 22%, var(--milo-dark-surface));
+    --color-indigo-400: color-mix(in srgb, #6366f1 55%, var(--milo-dark-border));
+    --color-indigo-500: color-mix(in srgb, #6366f1 55%, var(--milo-dark-border));
+    --color-indigo-600: color-mix(in srgb, #6366f1 70%, var(--milo-dark-title));
+    --color-indigo-700: color-mix(in srgb, #6366f1 70%, var(--milo-dark-title));
+    /* Purple palette overrides */
+    --color-purple-50: color-mix(in srgb, #a855f7 8%, var(--milo-dark-surface));
+    --color-purple-100: color-mix(in srgb, #a855f7 14%, var(--milo-dark-surface));
+    --color-purple-200: color-mix(in srgb, #a855f7 22%, var(--milo-dark-surface));
+    --color-purple-400: color-mix(in srgb, #a855f7 55%, var(--milo-dark-border));
+    --color-purple-500: color-mix(in srgb, #a855f7 55%, var(--milo-dark-border));
+    --color-purple-600: color-mix(in srgb, #a855f7 70%, var(--milo-dark-title));
+    --color-purple-700: color-mix(in srgb, #a855f7 70%, var(--milo-dark-title));
+    /* Pink palette overrides */
+    --color-pink-50: color-mix(in srgb, #ec4899 8%, var(--milo-dark-surface));
+    --color-pink-100: color-mix(in srgb, #ec4899 14%, var(--milo-dark-surface));
+    --color-pink-200: color-mix(in srgb, #ec4899 22%, var(--milo-dark-surface));
+    --color-pink-400: color-mix(in srgb, #ec4899 55%, var(--milo-dark-border));
+    --color-pink-500: color-mix(in srgb, #ec4899 55%, var(--milo-dark-border));
+    --color-pink-600: color-mix(in srgb, #ec4899 70%, var(--milo-dark-title));
+    --color-pink-700: color-mix(in srgb, #ec4899 70%, var(--milo-dark-title));
+}
+
+html[data-theme="dark"] body {
+    background-color: var(--milo-dark-bg);
+    color: var(--milo-dark-text);
+}
+
+html[data-theme="dark"] .bg-milo-kaki-700 {
+    background-color: var(--milo-dark-nav);
+}
+
+html[data-theme="dark"] .bg-milo-kaki-600 {
+    background-color: var(--milo-dark-nav-soft);
+}
+
+html[data-theme="dark"] .text-milo-kaki-700 {
+    color: var(--milo-dark-title);
+}
+
+html[data-theme="dark"] .text-milo-kaki-600 {
+    color: var(--milo-dark-title-muted);
+}
+
+
+html[data-theme="dark"] .bg-orange-200 {
+    background-color: color-mix(in srgb, #f97316 22%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .bg-orange-50\/30 {
+    background-color: color-mix(in srgb, #f97316 6%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .text-orange-500,
+html[data-theme="dark"] .text-orange-600,
+html[data-theme="dark"] .text-orange-700 {
+    color: color-mix(in srgb, #f97316 70%, var(--milo-dark-title));
+}
+
+html[data-theme="dark"] .border-orange-100 {
+    border-color: color-mix(in srgb, #f97316 18%, var(--milo-dark-border));
+}
+
+html[data-theme="dark"] .border-orange-500 {
+    border-color: color-mix(in srgb, #f97316 55%, var(--milo-dark-border));
+}
+
+html[data-theme="dark"] .bg-red-100 {
+    background-color: color-mix(in srgb, #ef4444 14%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .bg-red-200 {
+    background-color: color-mix(in srgb, #ef4444 22%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .bg-red-50\/30 {
+    background-color: color-mix(in srgb, #ef4444 6%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .bg-red-600 {
+    background-color: color-mix(in srgb, #ef4444 75%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .bg-red-700 {
+    background-color: color-mix(in srgb, #dc2626 80%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .text-red-600,
+html[data-theme="dark"] .text-red-700 {
+    color: color-mix(in srgb, #ef4444 70%, var(--milo-dark-title));
+}
+
+html[data-theme="dark"] .border-red-500 {
+    border-color: color-mix(in srgb, #ef4444 55%, var(--milo-dark-border));
+}
+
+html[data-theme="dark"] .bg-green-100 {
+    background-color: color-mix(in srgb, #22c55e 14%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .text-green-700 {
+    color: color-mix(in srgb, #22c55e 70%, var(--milo-dark-title));
+}
+
+html[data-theme="dark"] .accent-blue {
+    --accent-50: color-mix(in srgb, #3b82f6 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #3b82f6 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #3b82f6 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #3b82f6 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #3b82f6 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #3b82f6 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-kaki {
+    --accent-50: color-mix(in srgb, var(--color-milo-kaki-500) 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, var(--color-milo-kaki-500) 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, var(--color-milo-kaki-500) 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, var(--color-milo-kaki-500) 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, var(--color-milo-kaki-500) 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, var(--color-milo-kaki-500) 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-indigo {
+    --accent-50: color-mix(in srgb, #6366f1 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #6366f1 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #6366f1 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #6366f1 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #6366f1 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #6366f1 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-purple {
+    --accent-50: color-mix(in srgb, #a855f7 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #a855f7 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #a855f7 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #a855f7 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #a855f7 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #a855f7 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-pink {
+    --accent-50: color-mix(in srgb, #ec4899 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #ec4899 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #ec4899 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #ec4899 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #ec4899 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #ec4899 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-orange {
+    --accent-50: color-mix(in srgb, #f97316 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #f97316 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #f97316 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #f97316 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #f97316 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #f97316 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-red {
+    --accent-50: color-mix(in srgb, #ef4444 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #ef4444 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #ef4444 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #ef4444 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #ef4444 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #ef4444 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-green {
+    --accent-50: color-mix(in srgb, #22c55e 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #22c55e 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #22c55e 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #22c55e 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #22c55e 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #22c55e 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .accent-stone {
+    --accent-50: color-mix(in srgb, #78716c 8%, var(--milo-dark-surface));
+    --accent-100: color-mix(in srgb, #78716c 14%, var(--milo-dark-surface));
+    --accent-200: color-mix(in srgb, #78716c 22%, var(--milo-dark-surface));
+    --accent-500: color-mix(in srgb, #78716c 60%, var(--milo-dark-surface));
+    --accent-600: color-mix(in srgb, #78716c 72%, var(--milo-dark-surface));
+    --accent-700: color-mix(in srgb, #78716c 84%, var(--milo-dark-surface));
+}
+
+html[data-theme="dark"] .heading-shadow {
+    text-shadow: var(--heading-shadow);
+}
+
+/* Custom Utility Classes for Typography Scale (Tailwind v4 style) */
+@utility text-display {
+    font-size: 48px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+@utility text-h1 {
+    font-size: 40px;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+@utility text-h2 {
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+@utility text-h3 {
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 500;
+}
+
+@utility text-body-l {
+    font-size: 18px;
+    line-height: 1.55;
+    font-weight: 400;
+}
+
+@utility text-body {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+@utility text-caption {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+@utility min-h-dvh {
+    min-height: 100dvh;
+}
+
+@utility text-hero {
+    font-size: clamp(2.125rem, 3.2vw + 1rem, 3.5rem);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+@utility text-title {
+    font-size: clamp(1.5rem, 1.8vw + 1rem, 2.25rem);
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+@utility text-lead {
+    font-size: clamp(1rem, 0.6vw + 0.95rem, 1.25rem);
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+@utility heading-shadow {
+    text-shadow: var(--heading-shadow);
+}
+
+/* Accent tokens */
+@utility accent-blue {
+    --accent-50: var(--color-blue-50);
+    --accent-100: var(--color-blue-100);
+    --accent-200: var(--color-blue-200);
+    --accent-500: var(--color-blue-500);
+    --accent-600: var(--color-blue-600);
+    --accent-700: var(--color-blue-700);
+}
+
+@utility accent-kaki {
+    --accent-50: var(--color-milo-kaki-50);
+    --accent-100: var(--color-milo-kaki-100);
+    --accent-200: color-mix(in srgb, var(--color-milo-kaki-500) 16%, var(--color-milo-kaki-50));
+    --accent-500: var(--color-milo-kaki-500);
+    --accent-600: var(--color-milo-kaki-600);
+    --accent-700: var(--color-milo-kaki-700);
+}
+
+@utility accent-indigo {
+    --accent-50: var(--color-indigo-50);
+    --accent-100: var(--color-indigo-100);
+    --accent-200: var(--color-indigo-200);
+    --accent-500: var(--color-indigo-500);
+    --accent-600: var(--color-indigo-600);
+    --accent-700: var(--color-indigo-700);
+}
+
+@utility accent-purple {
+    --accent-50: var(--color-purple-50);
+    --accent-100: var(--color-purple-100);
+    --accent-200: var(--color-purple-200);
+    --accent-500: var(--color-purple-500);
+    --accent-600: var(--color-purple-600);
+    --accent-700: var(--color-purple-700);
+}
+
+@utility accent-pink {
+    --accent-50: var(--color-pink-50);
+    --accent-100: var(--color-pink-100);
+    --accent-200: var(--color-pink-200);
+    --accent-500: var(--color-pink-500);
+    --accent-600: var(--color-pink-600);
+    --accent-700: var(--color-pink-700);
+}
+
+@utility accent-orange {
+    --accent-50: var(--color-orange-50);
+    --accent-100: var(--color-orange-100);
+    --accent-200: var(--color-orange-200);
+    --accent-500: var(--color-orange-500);
+    --accent-600: var(--color-orange-600);
+    --accent-700: var(--color-orange-700);
+}
+
+@utility accent-red {
+    --accent-50: var(--color-red-50);
+    --accent-100: var(--color-red-100);
+    --accent-200: var(--color-red-200);
+    --accent-500: var(--color-red-500);
+    --accent-600: var(--color-red-600);
+    --accent-700: var(--color-red-700);
+}
+
+@utility accent-green {
+    --accent-50: var(--color-green-50);
+    --accent-100: var(--color-green-100);
+    --accent-200: var(--color-green-200);
+    --accent-500: var(--color-green-500);
+    --accent-600: var(--color-green-600);
+    --accent-700: var(--color-green-700);
+}
+
+@utility accent-stone {
+    --accent-50: var(--color-stone-50);
+    --accent-100: var(--color-stone-100);
+    --accent-200: var(--color-stone-200);
+    --accent-500: var(--color-stone-500);
+    --accent-600: var(--color-stone-600);
+    --accent-700: var(--color-stone-700);
+}
+
+@utility bg-accent-50 {
+    background-color: var(--accent-50);
+}
+
+@utility bg-accent-100 {
+    background-color: var(--accent-100);
+}
+
+@utility bg-accent-200 {
+    background-color: var(--accent-200);
+}
+
+@utility bg-accent-500 {
+    background-color: var(--accent-500);
+}
+
+@utility bg-accent-soft {
+    background-color: color-mix(in srgb, var(--accent-500) 6%, var(--color-surface));
+}
+
+@utility bg-accent-600 {
+    background-color: var(--accent-600);
+}
+
+@utility bg-accent-700 {
+    background-color: var(--accent-700);
+}
+
+@utility text-accent-600 {
+    color: var(--accent-600);
+}
+
+@utility text-accent-700 {
+    color: var(--accent-700);
+}
+
+@utility border-accent-200 {
+    border-color: var(--accent-200);
+}
+
+@utility border-accent-500 {
+    border-color: var(--accent-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
